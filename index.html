@@ -396,7 +396,7 @@
     position: fixed;
     top: 24px;
     left: 50%;
-    transform: translateX(-50%) translateY(-80px);
+    transform: translateX(-50%);
     background: var(--rosa);
     color: white;
     padding: 16px 36px;
@@ -406,13 +406,16 @@
     font-weight: 700;
     letter-spacing: 2px;
     box-shadow: 0 8px 32px rgba(194,24,91,0.4);
-    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    transition: opacity 0.35s ease, visibility 0.35s ease;
     z-index: 1000;
     pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
   }
 
   .notif.show {
-    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    visibility: visible;
   }
 
   /* ─── RODAPÉ ─── */
@@ -723,10 +726,12 @@ function mostrarNotif(n) {
   const col = colunaDo(n);
   const notif = document.getElementById('notif');
   notif.textContent = `✦  ${n}  —  Coluna  ${col}  ✦`;
+  clearTimeout(notif._timer);
   notif.classList.add('show');
-  setTimeout(() => notif.classList.remove('show'), 2200);
+  notif._timer = setTimeout(() => {
+    notif.classList.remove('show');
+  }, 2200);
 }
-
 function reiniciarJogo() {
   if (!confirm('Reiniciar o jogo? Todos os números voltarão ao estado inicial.')) return;
   sorteados.clear();
