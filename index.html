@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="logo-roupeiro.png" type="image/png">
+<title>Bingo - Roupeiro Santa Rita de Cássia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rosa: #C2185B;
+    --rosa-claro: #F8BBD9;
+    --rosa-medio: #E91E8C;
+    --rosa-palido: #FCE4EC;
+    --dourado: #C9A84C;
+    --dourado-claro: #F5E6C8;
+    --branco: #FFFFFF;
+    --cinza-claro: #F9F6F8;
+    --cinza: #9E9E9E;
+    --texto: #3B1A2A;
+    --sorteado-bg: #C2185B;
+    --sorteado-texto: #FFFFFF;
+    --sombra: 0 4px 20px rgba(194,24,91,0.13);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: #FDF0F5;
+    min-height: 100vh;
+    color: var(--texto);
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(194,24,91,0.06) 0%, transparent 50%),
+      radial-gradient(circle at 90% 80%, rgba(201,168,76,0.07) 0%, transparent 50%);
+  }
+
+  header {
+    background: var(--branco);
+    border-bottom: 3px solid var(--rosa-claro);
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 16px rgba(194,24,91,0.08);
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--branco);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+  }
+
+  .logo-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--rosa);
+    line-height: 1.2;
+  }
+
+  .logo-text p {
+    font-size: 12px;
+    color: var(--cinza);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn {
+    padding: 9px 20px;
+    border-radius: 50px;
+    border: 2px solid var(--rosa);
+    background: var(--branco);
+    color: var(--rosa);
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .btn:hover { background: var(--rosa-palido); }
+
+  .btn-primary {
+    background: var(--rosa);
+    color: var(--branco);
+  }
+
+  .btn-primary:hover {
+    background: var(--rosa-medio);
+    border-color: var(--rosa-medio);
+  }
+
+  .btn-danger {
+    border-color: #e53935;
+    color: #e53935;
+  }
+
+  .btn-danger:hover { background: #fdecea; }
+
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 24px;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 28px;
+  }
+
+  /* ─── COLUNA INDICADOR ─── */
+  .destaque-coluna {
+    background: var(--branco);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--sombra);
+    border: 2px solid var(--rosa-claro);
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .destaque-label {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cinza);
+    margin-bottom: 6px;
+  }
+
+  .destaque-numero {
+    font-family: 'Nunito', serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: var(--rosa);
+    line-height: 1;
+    margin: 4px 0;
+  }
+
+  .destaque-coluna-letra {
+    display: inline-block;
+    background: var(--rosa);
+    color: var(--branco);
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    padding: 6px 28px;
+    border-radius: 50px;
+    margin-top: 8px;
+    letter-spacing: 4px;
+  }
+
+  .destaque-vazio {
+    font-size: 18px;
+    color: var(--cinza);
+    padding: 20px 0;
+  }
+
+  /* ─── TIPO DE JOGO ─── */
+  .tipo-jogo-section {
+    background: var(--branco);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: var(--sombra);
+    border: 2px solid var(--rosa-claro);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: var(--rosa);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tipos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .tipo-card {
+    border: 2px solid var(--rosa-claro);
+    border-radius: 14px;
+    padding: 12px 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    background: var(--branco);
+    user-select: none;
+  }
+
+  .tipo-card:hover {
+    border-color: var(--rosa);
+    background: var(--rosa-palido);
+  }
+
+  .tipo-card.ativo {
+    border-color: var(--rosa);
+    background: var(--rosa);
+    color: var(--branco);
+    box-shadow: 0 4px 16px rgba(194,24,91,0.3);
+  }
+
+  .tipo-card.ativo .tipo-nome { color: var(--branco); }
+  .tipo-card.ativo .tipo-svg path,
+  .tipo-card.ativo .tipo-svg rect,
+  .tipo-card.ativo .tipo-svg circle { fill: rgba(255,255,255,0.9); }
+  .tipo-card.ativo .tipo-svg .destaque-fill { fill: white; }
+
+  .tipo-svg {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 6px;
+    display: block;
+  }
+
+  .tipo-nome {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--texto);
+    letter-spacing: 0.3px;
+  }
+
+  /* ─── CONTADOR ─── */
+  .contador-section {
+    background: var(--rosa-palido);
+    border: 2px solid var(--rosa-claro);
+    border-radius: 16px;
+    padding: 16px;
+    margin-top: 16px;
+    text-align: center;
+  }
+
+  .contador-label {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--cinza);
+    margin-bottom: 4px;
+  }
+
+  .contador-numero {
+    font-family: 'Nunito', serif;
+    font-size: 36px;
+    color: var(--rosa);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .contador-sub {
+    font-size: 12px;
+    color: var(--cinza);
+    margin-top: 2px;
+  }
+
+  /* ─── GRADE DE NÚMEROS ─── */
+  .left-col {}
+
+  .colunas-header {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .col-header {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 50px;
+    font-weight: 900;
+    padding: 8px;
+    border-radius: 12px;
+  }
+
+  .col-B { color: #C2185B; }
+  .col-I { color: #AD1457; }
+  .col-N { color: #880E4F; }
+  .col-G { color: #AD1457; }
+  .col-O { color: #C2185B; }
+
+  .numeros-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+  }
+
+  .num-btn {
+    aspect-ratio: 1;
+    border-radius: 14px;
+    border: 2px solid var(--rosa-claro);
+    background: var(--branco);
+    font-family: 'Nunito', sans-serif;
+    font-size: 60px;
+    font-weight: 700;
+    color: var(--texto);
+    cursor: pointer;
+    transition: all 0.18s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    user-select: none;
+    position: relative;
+  }
+
+  .num-btn:hover:not(.sorteado) {
+    border-color: var(--rosa);
+    background: var(--rosa-palido);
+    transform: scale(1.06);
+    z-index: 2;
+  }
+
+  .num-btn.sorteado {
+    background: var(--rosa);
+    border-color: var(--rosa);
+    color: var(--branco);
+    box-shadow: 0 4px 16px rgba(194,24,91,0.4);
+    transform: scale(1.04);
+    z-index: 2;
+  }
+
+  .num-btn.sorteado::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(255,255,255,0.35);
+  }
+
+  /* ─── ULTIMOS SORTEADOS ─── */
+  .ultimos-section {
+    background: var(--branco);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: var(--sombra);
+    border: 2px solid var(--dourado-claro);
+    margin-top: 0;
+  }
+
+  .ultimos-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--dourado);
+    margin-bottom: 12px;
+  }
+
+  .ultimos-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ultimo-chip {
+    background: var(--dourado-claro);
+    color: var(--texto);
+    border-radius: 50px;
+    padding: 5px 14px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'Nunito', serif;
+    border: 1.5px solid var(--dourado);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .ultimo-chip .chip-letra {
+    font-size: 11px;
+    color: var(--rosa);
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+  }
+
+  /* ─── MODAL / NOTIFICAÇÃO ─── */
+  .notif {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-80px);
+    background: var(--rosa);
+    color: white;
+    padding: 16px 36px;
+    border-radius: 60px;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    box-shadow: 0 8px 32px rgba(194,24,91,0.4);
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    z-index: 1000;
+    pointer-events: none;
+  }
+
+  .notif.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ─── RODAPÉ ─── */
+  footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--cinza);
+    font-size: 13px;
+  }
+
+  .santa-rita {
+    color: var(--rosa);
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+  }
+
+  /* ─── ORNAMENTO DOURADO ─── */
+  .ornamento {
+    text-align: center;
+    color: var(--dourado);
+    font-size: 18px;
+    letter-spacing: 8px;
+    margin: 8px 0 16px;
+    opacity: 0.7;
+  }
+
+  @media (max-width: 900px) {
+    main {
+      grid-template-columns: 1fr;
+    }
+    .right-col { order: -1; }
+    .num-btn { font-size: 18px; }
+  }
+
+  @media (max-width: 500px) {
+    .num-btn { font-size: 15px; border-radius: 10px; }
+    .colunas-header .col-header { font-size: 22px; }
+    header { padding: 14px 16px; }
+    .logo-text h1 { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="notif" class="notif">✦ 75 — coluna O ✦</div>
+
+<header>
+  <div class="logo-area">
+    <div class="logo-icon">
+      <img src='logo-roupeiro.png' alt='🌹' style="width:100%; height:100%; object-fit:contain; border-radius:50%;">
+    </div>
+    <div class="logo-text">
+      <h1>Bingo Santa Rita</h1>
+      <p>Roupeiro Santa Rita de Cássia · Maringá</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-danger" onclick="reiniciarJogo()">↺ Reiniciar</button>
+  </div>
+</header>
+
+<main>
+  <!-- COLUNA ESQUERDA: NÚMEROS -->
+  <div class="left-col">
+    <div class="colunas-header">
+      <div class="col-header col-B">B</div>
+      <div class="col-header col-I">I</div>
+      <div class="col-header col-N">N</div>
+      <div class="col-header col-G">G</div>
+      <div class="col-header col-O">O</div>
+    </div>
+    <div class="numeros-grid" id="numeros-grid"></div>
+  </div>
+
+  <!-- COLUNA DIREITA: PAINEL -->
+  <div class="right-col">
+
+    <!-- DESTAQUE DO ÚLTIMO NÚMERO -->
+    <div class="destaque-coluna" id="destaque-box">
+      <div class="destaque-vazio">Clique em um número para começar</div>
+    </div>
+
+    <!-- ÚLTIMOS SORTEADOS -->
+    <div class="ultimos-section">
+      <div class="ultimos-title">✦ Últimos sorteados</div>
+      <div class="ultimos-lista" id="ultimos-lista">
+        <span style="color:var(--cinza);font-size:13px;">Nenhum ainda</span>
+      </div>
+    </div>
+
+    <!-- CONTADOR -->
+    <div class="contador-section">
+      <div class="contador-label">Números cantados</div>
+      <div class="contador-numero" id="contador">0</div>
+      <div class="contador-sub">de 75 números</div>
+    </div>
+
+    <!-- TIPO DE JOGO -->
+    <div class="tipo-jogo-section" style="margin-top:16px;">
+      <div class="section-title">Tipo de Jogada</div>
+      <div class="tipos-grid" id="tipos-grid"></div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="ornamento">✦ ✦ ✦</div>
+  <p>Feito com carinho pela Main Empresa Júnior para as senhoras do<br>
+  <span class="santa-rita">Roupeiro Santa Rita de Cássia</span></p>
+</footer>
+
+<script>
+// ─── DADOS ───────────────────────────────────────────────────────────────────
+
+const COLUNAS = {
+  B: { range: [1, 15],  cor: '#C2185B' },
+  I: { range: [16, 30], cor: '#AD1457' },
+  N: { range: [31, 45], cor: '#880E4F' },
+  G: { range: [46, 60], cor: '#AD1457' },
+  O: { range: [61, 75], cor: '#C2185B' },
+};
+
+function colunaDo(n) {
+  if (n <= 15)  return 'B';
+  if (n <= 30)  return 'I';
+  if (n <= 45)  return 'N';
+  if (n <= 60)  return 'G';
+  return 'O';
+}
+
+const TIPOS_JOGO = [
+  {
+    id: 'linha',
+    nome: 'Linha',
+    svg: `<svg class="tipo-svg" viewBox="0 0 50 50"><rect x="3" y="3" width="44" height="44" rx="5" fill="#FCE4EC"/><rect x="6" y="21" width="38" height="8" rx="3" fill="#C2185B" class="destaque-fill"/><rect x="6" y="6" width="38" height="8" rx="3" fill="#E91E8C" opacity="0.3"/><rect x="6" y="36" width="38" height="8" rx="3" fill="#E91E8C" opacity="0.3"/></svg>`
+  },
+  {
+    id: 'coluna',
+    nome: 'Coluna',
+    svg: `<svg class="tipo-svg" viewBox="0 0 50 50"><rect x="3" y="3" width="44" height="44" rx="5" fill="#FCE4EC"/><rect x="21" y="6" width="8" height="38" rx="3" fill="#C2185B" class="destaque-fill"/><rect x="6" y="6" width="8" height="38" rx="3" fill="#E91E8C" opacity="0.3"/><rect x="36" y="6" width="8" height="38" rx="3" fill="#E91E8C" opacity="0.3"/></svg>`
+  },
+  {
+    id: 'diagonal',
+    nome: 'Diagonal',
+    svg: `<svg class="tipo-svg" viewBox="0 0 50 50"><rect x="3" y="3" width="44" height="44" rx="5" fill="#FCE4EC"/><line x1="8" y1="8" x2="42" y2="42" stroke="#C2185B" stroke-width="5" stroke-linecap="round" class="destaque-fill"/></svg>`
+  },
+  {
+    id: 'diagonal_inv',
+    nome: 'Diagonal /',
+    svg: `<svg class="tipo-svg" viewBox="0 0 50 50"><rect x="3" y="3" width="44" height="44" rx="5" fill="#FCE4EC"/><line x1="42" y1="8" x2="8" y2="42" stroke="#C2185B" stroke-width="5" stroke-linecap="round" class="destaque-fill"/></svg>`
+  },
+  {
+    id: 'x',
+    nome: 'X (Cruz)',
+    svg: `<svg class="tipo-svg" viewBox="0 0 50 50"><rect x="3" y="3" width="44" height="44" rx="5" fill="#FCE4EC"/><line x1="8" y1="8" x2="42" y2="42" stroke="#C2185B" stroke-width="4.5" stroke-linecap="round"/><line x1="42" y1="8" x2="8" y2="42" stroke="#C2185B" stroke-width="4.5" stroke-linecap="round"/></svg>`
+  },
+  {
+    id: 'quadro',
+    nome: 'Quadro',
+    svg: `<svg class="tipo-svg" viewBox="0 0 50 50"><rect x="3" y="3" width="44" height="44" rx="5" fill="#FCE4EC"/><rect x="6" y="6" width="38" height="38" rx="4" fill="none" stroke="#C2185B" stroke-width="5"/></svg>`
+  },
+  {
+    id: 'quatro_cantos',
+    nome: '4 Cantos',
+    svg: `<svg class="tipo-svg" viewBox="0 0 50 50"><rect x="3" y="3" width="44" height="44" rx="5" fill="#FCE4EC"/><rect x="6" y="6" width="10" height="10" rx="3" fill="#C2185B"/><rect x="34" y="6" width="10" height="10" rx="3" fill="#C2185B"/><rect x="6" y="34" width="10" height="10" rx="3" fill="#C2185B"/><rect x="34" y="34" width="10" height="10" rx="3" fill="#C2185B"/></svg>`
+  },
+  {
+    id: 'T',
+    nome: 'Letra T',
+    svg: `<svg class="tipo-svg" viewBox="0 0 50 50"><rect x="3" y="3" width="44" height="44" rx="5" fill="#FCE4EC"/><rect x="6" y="6" width="38" height="8" rx="3" fill="#C2185B"/><rect x="21" y="14" width="8" height="30" rx="3" fill="#C2185B"/></svg>`
+  },
+  {
+    id: 'L',
+    nome: 'Letra L',
+    svg: `<svg class="tipo-svg" viewBox="0 0 50 50"><rect x="3" y="3" width="44" height="44" rx="5" fill="#FCE4EC"/><rect x="6" y="6" width="8" height="38" rx="3" fill="#C2185B"/><rect x="6" y="36" width="38" height="8" rx="3" fill="#C2185B"/></svg>`
+  },
+  {
+    id: 'meia',
+    nome: 'Meia Cartela',
+    svg: `<svg class="tipo-svg" viewBox="0 0 50 50"><rect x="3" y="3" width="44" height="44" rx="5" fill="#FCE4EC"/><rect x="6" y="6" width="38" height="18" rx="3" fill="#C2185B"/><rect x="6" y="26" width="38" height="18" rx="3" fill="#E91E8C" opacity="0.25"/></svg>`
+  },
+  {
+    id: 'azarao',
+    nome: 'Azarão',
+    svg: `<svg class="tipo-svg" viewBox="0 0 50 50"><rect x="3" y="3" width="44" height="44" rx="5" fill="#FCE4EC"/><circle cx="25" cy="25" r="13" fill="none" stroke="#C2185B" stroke-width="5"/><circle cx="25" cy="25" r="4" fill="#C2185B"/></svg>`
+  },
+  {
+    id: 'cheia',
+    nome: 'Cartela Cheia',
+    svg: `<svg class="tipo-svg" viewBox="0 0 50 50"><rect x="3" y="3" width="44" height="44" rx="5" fill="#C2185B"/><text x="25" y="33" text-anchor="middle" font-size="22" fill="white">★</text></svg>`
+  },
+];
+
+// ─── ESTADO ──────────────────────────────────────────────────────────────────
+
+let sorteados = new Set();
+let ultimosSorteados = [];
+let tipoAtivo = null;
+
+function salvar() {
+  localStorage.setItem('bingo_sr_sorteados', JSON.stringify([...sorteados]));
+  localStorage.setItem('bingo_sr_ultimos', JSON.stringify(ultimosSorteados));
+  localStorage.setItem('bingo_sr_tipo', tipoAtivo || '');
+}
+
+function carregar() {
+  try {
+    const s = localStorage.getItem('bingo_sr_sorteados');
+    if (s) sorteados = new Set(JSON.parse(s));
+    const u = localStorage.getItem('bingo_sr_ultimos');
+    if (u) ultimosSorteados = JSON.parse(u);
+    const t = localStorage.getItem('bingo_sr_tipo');
+    if (t) tipoAtivo = t || null;
+  } catch(e) {}
+}
+
+// ─── RENDER ──────────────────────────────────────────────────────────────────
+
+function renderNumeros() {
+  const grid = document.getElementById('numeros-grid');
+  grid.innerHTML = '';
+
+  // Organizar por coluna (B=1-15, I=16-30, N=31-45, G=46-60, O=61-75)
+  // Cada coluna tem 15 números, exibidos em 15 linhas x 5 colunas (por coluna)
+  // O grid é 5 colunas (B,I,N,G,O) x 15 linhas
+  for (let linha = 0; linha < 15; linha++) {
+    ['B','I','N','G','O'].forEach((col, ci) => {
+      const n = COLUNAS[col].range[0] + linha;
+      const btn = document.createElement('button');
+      btn.className = 'num-btn' + (sorteados.has(n) ? ' sorteado' : '');
+      btn.textContent = n;
+      btn.setAttribute('aria-label', `Número ${n}, coluna ${col}`);
+      btn.onclick = () => toggleNumero(n);
+      grid.appendChild(btn);
+    });
+  }
+}
+
+function renderTipos() {
+  const grid = document.getElementById('tipos-grid');
+  grid.innerHTML = '';
+  TIPOS_JOGO.forEach(t => {
+    const card = document.createElement('div');
+    card.className = 'tipo-card' + (tipoAtivo === t.id ? ' ativo' : '');
+    card.innerHTML = t.svg + `<div class="tipo-nome">${t.nome}</div>`;
+    card.onclick = () => {
+      tipoAtivo = tipoAtivo === t.id ? null : t.id;
+      salvar();
+      renderTipos();
+    };
+    grid.appendChild(card);
+  });
+}
+
+function renderDestaque() {
+  const box = document.getElementById('destaque-box');
+  if (ultimosSorteados.length === 0) {
+    box.innerHTML = `<div class="destaque-vazio">Clique em um número para começar</div>`;
+    return;
+  }
+  const ultimo = ultimosSorteados[ultimosSorteados.length - 1];
+  const col = colunaDo(ultimo);
+  box.innerHTML = `
+    <div class="destaque-label">Último número cantado</div>
+    <div class="destaque-numero">${ultimo}</div>
+    <div class="destaque-coluna-letra">Coluna &nbsp;${col}</div>
+  `;
+}
+
+function renderUltimos() {
+  const lista = document.getElementById('ultimos-lista');
+  if (ultimosSorteados.length === 0) {
+    lista.innerHTML = `<span style="color:var(--cinza);font-size:13px;">Nenhum ainda</span>`;
+    return;
+  }
+  // Mostrar os últimos 10, mais recente primeiro
+  lista.innerHTML = [...ultimosSorteados].reverse().slice(0, 12).map(n => {
+    const col = colunaDo(n);
+    return `<div class="ultimo-chip"><span class="chip-letra">${col}</span>${n}</div>`;
+  }).join('');
+}
+
+function renderContador() {
+  document.getElementById('contador').textContent = sorteados.size;
+}
+
+// ─── AÇÕES ───────────────────────────────────────────────────────────────────
+
+function toggleNumero(n) {
+  if (sorteados.has(n)) {
+    sorteados.delete(n);
+    const idx = ultimosSorteados.lastIndexOf(n);
+    if (idx !== -1) ultimosSorteados.splice(idx, 1);
+  } else {
+    sorteados.add(n);
+    ultimosSorteados.push(n);
+    mostrarNotif(n);
+  }
+  salvar();
+  renderNumeros();
+  renderDestaque();
+  renderUltimos();
+  renderContador();
+}
+
+function mostrarNotif(n) {
+  const col = colunaDo(n);
+  const notif = document.getElementById('notif');
+  notif.textContent = `✦  ${n}  —  Coluna  ${col}  ✦`;
+  notif.classList.add('show');
+  setTimeout(() => notif.classList.remove('show'), 2200);
+}
+
+function reiniciarJogo() {
+  if (!confirm('Reiniciar o jogo? Todos os números voltarão ao estado inicial.')) return;
+  sorteados.clear();
+  ultimosSorteados = [];
+  salvar();
+  renderNumeros();
+  renderDestaque();
+  renderUltimos();
+  renderContador();
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+
+carregar();
+renderNumeros();
+renderTipos();
+renderDestaque();
+renderUltimos();
+renderContador();
+</script>
+</body>
+</html>
