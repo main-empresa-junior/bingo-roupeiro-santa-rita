@@ -19,14 +19,15 @@
     --cinza-claro: #F9F6F8;
     --cinza: #9E9E9E;
     --texto: #3B1A2A;
-    --sorteado-bg: #C2185B;
-    --sorteado-texto: #FFFFFF;
     --sombra: 0 4px 20px rgba(194,24,91,0.13);
+    --verde: #2e7d32;
+    --verde-claro: #c8e6c9;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
+    zoom: 1.7;
     font-family: 'Lato', sans-serif;
     background: #FDF0F5;
     min-height: 100vh;
@@ -36,51 +37,38 @@
       radial-gradient(circle at 90% 80%, rgba(201,168,76,0.07) 0%, transparent 50%);
   }
 
+  /* ─── HEADER ─── */
   header {
     background: var(--branco);
     border-bottom: 3px solid var(--rosa-claro);
-    padding: 18px 32px;
+    padding: 14px 28px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     box-shadow: 0 2px 16px rgba(194,24,91,0.08);
   }
 
-  .logo-area {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
+  .logo-area { display: flex; align-items: center; gap: 14px; }
 
   .logo-icon {
-    width: 52px;
-    height: 52px;
+    width: 46px; height: 46px;
     background: var(--branco);
     border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 26px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
   }
 
   .logo-text h1 {
     font-family: 'Playfair Display', serif;
-    font-size: 20px;
+    font-size: 18px;
     color: var(--rosa);
     line-height: 1.2;
   }
-
   .logo-text p {
-    font-size: 12px;
+    font-size: 11px;
     color: var(--cinza);
-    letter-spacing: 1.5px;
+    letter-spacing: 1.2px;
     text-transform: uppercase;
-  }
-
-  .header-actions {
-    display: flex;
-    gap: 10px;
-    align-items: center;
   }
 
   .btn {
@@ -94,223 +82,204 @@
     font-size: 14px;
     cursor: pointer;
     transition: all 0.2s;
-    letter-spacing: 0.5px;
   }
-
-  .btn:hover { background: var(--rosa-palido); }
-
-  .btn-primary {
-    background: var(--rosa);
-    color: var(--branco);
-  }
-
-  .btn-primary:hover {
-    background: var(--rosa-medio);
-    border-color: var(--rosa-medio);
-  }
-
-  .btn-danger {
-    border-color: #e53935;
-    color: #e53935;
-  }
-
+  .btn-danger { border-color: #e53935; color: #e53935; }
   .btn-danger:hover { background: #fdecea; }
 
-  main {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 28px 24px;
-    display: grid;
-    grid-template-columns: 1fr 320px;
-    gap: 28px;
+  /* ─── DESTAQUE PRINCIPAL (TOPO) ─── */
+  .destaque-topo {
+    background: var(--rosa);
+    padding: 28px 32px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    position: relative;
+    overflow: hidden;
   }
 
-  /* ─── COLUNA INDICADOR ─── */
-  .destaque-coluna {
-    background: var(--branco);
-    border-radius: 20px;
-    padding: 24px;
-    box-shadow: var(--sombra);
-    border: 2px solid var(--rosa-claro);
-    text-align: center;
-    margin-bottom: 24px;
+  .destaque-topo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(255,255,255,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.08) 0%, transparent 50%);
   }
 
-  .destaque-label {
-    font-size: 20px;
+  .destaque-vazio-topo {
+    color: rgba(255,255,255,0.6);
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+    padding: 20px 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .destaque-num-grande {
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(100px, 18vw, 180px);
     font-weight: 900;
+    color: #fff;
+    line-height: 0.9;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 4px 32px rgba(0,0,0,0.2);
+    letter-spacing: -4px;
+  }
+
+  .destaque-info-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .destaque-label-col {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .destaque-letra-col {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(56px, 10vw, 100px);
+    font-weight: 900;
+    color: #fff;
+    background: rgba(255,255,255,0.18);
+    border: 3px solid rgba(255,255,255,0.4);
+    border-radius: 16px;
+    line-height: 1;
+    padding: 8px 28px;
+    letter-spacing: 6px;
+  }
+
+  /* ─── FAIXA DE POSIÇÕES BATIDAS ─── */
+  .posicoes-batidas-bar {
+    background: #fff;
+    border-bottom: 2px solid var(--rosa-claro);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 8px rgba(194,24,91,0.06);
+  }
+
+  .posicoes-label {
+    font-size: 11px;
+    font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
     color: var(--cinza);
-    margin-bottom: 6px;
+    white-space: nowrap;
+    padding-right: 4px;
   }
 
-  .destaque-numero {
-    font-family: 'Nunito', serif;
-    font-size: 72px;
-    font-weight: 900;
-    color: var(--rosa);
-    line-height: 1;
-    margin: 4px 0;
+  .posicoes-lista {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    flex: 1;
+    align-items: center;
   }
 
-  .destaque-coluna-letra {
-    display: inline-block;
-    background: var(--rosa);
-    color: var(--branco);
-    font-family: 'Playfair Display', serif;
-    font-size: 30px;
-    font-weight: 700;
-    padding: 6px 28px;
-    border-radius: 50px;
-    margin-top: 8px;
-    letter-spacing: 4px;
-  }
-
-  .destaque-vazio {
-    font-size: 18px;
-    color: var(--cinza);
-    padding: 20px 0;
-  }
-
-  /* ─── TIPO DE JOGO ─── */
-  .tipo-jogo-section {
-    background: var(--branco);
-    border-radius: 20px;
-    padding: 22px;
-    box-shadow: var(--sombra);
-    border: 2px solid var(--rosa-claro);
-  }
-
-  .section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 17px;
-    color: var(--rosa);
-    margin-bottom: 16px;
+  .posicao-chip {
     display: flex;
     align-items: center;
     gap: 8px;
-  }
-
-  .tipos-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .tipo-card {
-    border: 2px solid var(--rosa-claro);
-    border-radius: 14px;
-    padding: 12px 10px;
+    border: 2.5px solid var(--rosa-claro);
+    border-radius: 50px;
+    padding: 6px 16px 6px 10px;
+    background: #fff;
     cursor: pointer;
-    text-align: center;
     transition: all 0.2s;
-    background: var(--branco);
     user-select: none;
+    white-space: nowrap;
   }
 
-  .tipo-card:hover {
+  .posicao-chip:hover {
     border-color: var(--rosa);
     background: var(--rosa-palido);
   }
 
-  .tipo-card.ativo {
-    border-color: var(--rosa);
-    background: var(--rosa);
-    color: var(--branco);
-    box-shadow: 0 4px 16px rgba(194,24,91,0.3);
+  .posicao-chip.batida {
+    background: var(--verde);
+    border-color: var(--verde);
+    color: #fff;
+    box-shadow: 0 3px 12px rgba(46,125,50,0.35);
   }
 
-  .tipo-card.ativo .tipo-nome { color: var(--branco); }
-  .tipo-card.ativo .tipo-svg path,
-  .tipo-card.ativo .tipo-svg rect,
-  .tipo-card.ativo .tipo-svg circle { fill: rgba(255,255,255,0.9); }
-  .tipo-card.ativo .tipo-svg .destaque-fill { fill: white; }
+  .posicao-chip.batida .pos-mini-svg path,
+  .posicao-chip.batida .pos-mini-svg rect,
+  .posicao-chip.batida .pos-mini-svg line,
+  .posicao-chip.batida .pos-mini-svg circle { stroke: rgba(255,255,255,0.95); fill: rgba(255,255,255,0.15); }
+  .posicao-chip.batida .pos-mini-svg .pf { fill: rgba(255,255,255,0.9); stroke: none; }
 
-  .tipo-svg {
-    width: 50px;
-    height: 50px;
-    margin: 0 auto 6px;
-    display: block;
+  .posicao-chip.batida .pos-nome { color: #fff; }
+
+  .pos-mini-svg {
+    width: 28px; height: 28px;
+    flex-shrink: 0;
   }
 
-  .tipo-nome {
-    font-size: 12px;
+  .pos-nome {
+    font-size: 13px;
     font-weight: 700;
     color: var(--texto);
-    letter-spacing: 0.3px;
   }
 
-  /* ─── CONTADOR ─── */
-  .contador-section {
-    background: var(--rosa-palido);
-    border: 2px solid var(--rosa-claro);
-    border-radius: 16px;
-    padding: 16px;
-    margin-top: 16px;
-    text-align: center;
+  .pos-check {
+    font-size: 16px;
+    display: none;
   }
+  .posicao-chip.batida .pos-check { display: inline; }
 
-  .contador-label {
-    font-size: 12px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--cinza);
-    margin-bottom: 4px;
-  }
-
-  .contador-numero {
-    font-family: 'Nunito', serif;
-    font-size: 36px;
-    color: var(--rosa);
-    font-weight: 700;
-    line-height: 1;
-  }
-
-  .contador-sub {
-    font-size: 12px;
-    color: var(--cinza);
-    margin-top: 2px;
+  /* ─── CORPO PRINCIPAL ─── */
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 20px 10px;
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 20px;
   }
 
   /* ─── GRADE DE NÚMEROS ─── */
-  .left-col {}
-
   .colunas-header {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 8px;
-    margin-bottom: 8px;
+    gap: 6px;
+    margin-bottom: 6px;
   }
 
   .col-header {
     text-align: center;
     font-family: 'Playfair Display', serif;
-    font-size: 50px;
+    font-size: 42px;
     font-weight: 900;
-    padding: 8px;
-    border-radius: 12px;
+    padding: 6px;
+    border-radius: 10px;
+    color: var(--rosa);
   }
-
-  .col-B { color: #C2185B; }
-  .col-I { color: #AD1457; }
-  .col-N { color: #880E4F; }
-  .col-G { color: #AD1457; }
-  .col-O { color: #C2185B; }
 
   .numeros-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 7px;
+    gap: 6px;
   }
 
   .num-btn {
     aspect-ratio: 1;
-    border-radius: 14px;
+    border-radius: 12px;
     border: 2px solid var(--rosa-claro);
     background: var(--branco);
     font-family: 'Nunito', sans-serif;
-    font-size: 60px;
+    font-size: clamp(14px, 2.5vw, 26px);
     font-weight: 700;
     color: var(--texto);
     cursor: pointer;
@@ -318,7 +287,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
     user-select: none;
     position: relative;
   }
@@ -334,8 +302,8 @@
     background: var(--rosa);
     border-color: var(--rosa);
     color: var(--branco);
-    box-shadow: 0 4px 16px rgba(194,24,91,0.4);
-    transform: scale(1.04);
+    box-shadow: 0 3px 12px rgba(194,24,91,0.4);
+    transform: scale(1.03);
     z-index: 2;
   }
 
@@ -343,270 +311,274 @@
     content: '';
     position: absolute;
     inset: 3px;
-    border-radius: 10px;
-    border: 1.5px solid rgba(255,255,255,0.35);
+    border-radius: 8px;
+    border: 1.5px solid rgba(255,255,255,0.3);
   }
 
-  /* ─── ULTIMOS SORTEADOS ─── */
-  .ultimos-section {
+  /* ─── PAINEL LATERAL ─── */
+  .right-col { display: flex; flex-direction: column; gap: 14px; }
+
+  .panel {
     background: var(--branco);
-    border-radius: 20px;
-    padding: 20px;
+    border-radius: 18px;
+    padding: 18px;
     box-shadow: var(--sombra);
-    border: 2px solid var(--dourado-claro);
-    margin-top: 0;
+    border: 2px solid var(--rosa-claro);
   }
 
-  .ultimos-title {
+  .panel-title {
     font-family: 'Playfair Display', serif;
     font-size: 15px;
-    color: var(--dourado);
+    color: var(--rosa);
     margin-bottom: 12px;
   }
 
+  /* Últimos sorteados */
   .ultimos-lista {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 7px;
+    max-height: 160px;
+    overflow-y: auto;
   }
 
   .ultimo-chip {
     background: var(--dourado-claro);
-    color: var(--texto);
-    border-radius: 50px;
-    padding: 5px 14px;
-    font-size: 15px;
-    font-weight: 700;
-    font-family: 'Nunito', serif;
     border: 1.5px solid var(--dourado);
+    border-radius: 50px;
+    padding: 4px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Nunito', sans-serif;
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
   }
 
-  .ultimo-chip .chip-letra {
-    font-size: 11px;
+  .chip-letra {
+    font-size: 10px;
     color: var(--rosa);
     font-family: 'Lato', sans-serif;
     font-weight: 700;
   }
 
-  /* ─── MODAL / NOTIFICAÇÃO ─── */
+  /* Contador */
+  .contador-box {
+    background: var(--rosa-palido);
+    border: 2px solid var(--rosa-claro);
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .contador-label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--cinza);
+    margin-bottom: 2px;
+  }
+
+  .contador-numero {
+    font-family: 'Nunito', serif;
+    font-size: 42px;
+    color: var(--rosa);
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .contador-sub { font-size: 12px; color: var(--cinza); margin-top: 2px; }
+
+  /* ─── NOTIFICAÇÃO ─── */
   .notif {
     position: fixed;
-    top: 24px;
+    top: 20px;
     left: 50%;
     transform: translateX(-50%);
     background: var(--rosa);
     color: white;
-    padding: 16px 36px;
+    padding: 14px 36px;
     border-radius: 60px;
     font-family: 'Playfair Display', serif;
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 700;
     letter-spacing: 2px;
     box-shadow: 0 8px 32px rgba(194,24,91,0.4);
     transition: opacity 0.35s ease, visibility 0.35s ease;
-    z-index: 1000;
+    z-index: 9999;
     pointer-events: none;
     opacity: 0;
     visibility: hidden;
   }
-
-  .notif.show {
-    opacity: 1;
-    visibility: visible;
-  }
+  .notif.show { opacity: 1; visibility: visible; }
 
   /* ─── RODAPÉ ─── */
   footer {
     text-align: center;
-    padding: 20px;
+    padding: 16px;
     color: var(--cinza);
-    font-size: 13px;
+    font-size: 12px;
   }
+  .santa-rita { color: var(--rosa); font-family: 'Playfair Display', serif; }
 
-  .santa-rita {
-    color: var(--rosa);
-    font-family: 'Playfair Display', serif;
-    font-size: 13px;
+  /* ─── ANIMAÇÃO ENTRADA DO NÚMERO ─── */
+  @keyframes popIn {
+    0%   { transform: scale(0.7); opacity: 0; }
+    60%  { transform: scale(1.12); }
+    100% { transform: scale(1); opacity: 1; }
   }
+  .destaque-num-grande { animation: popIn 0.35s cubic-bezier(.34,1.56,.64,1) both; }
+  .destaque-num-grande.refresh { animation: none; }
 
-  /* ─── ORNAMENTO DOURADO ─── */
-  .ornamento {
-    text-align: center;
-    color: var(--dourado);
-    font-size: 18px;
-    letter-spacing: 8px;
-    margin: 8px 0 16px;
-    opacity: 0.7;
-  }
-
-  @media (max-width: 900px) {
-    main {
-      grid-template-columns: 1fr;
-    }
+  @media (max-width: 860px) {
+    main { grid-template-columns: 1fr; }
     .right-col { order: -1; }
-    .num-btn { font-size: 18px; }
+    .destaque-topo { padding: 18px 16px; gap: 16px; }
+    .posicoes-batidas-bar { padding: 10px 14px; }
   }
 
   @media (max-width: 500px) {
-    .num-btn { font-size: 15px; border-radius: 10px; }
-    .colunas-header .col-header { font-size: 22px; }
-    header { padding: 14px 16px; }
-    .logo-text h1 { font-size: 16px; }
+    .num-btn { font-size: 13px; border-radius: 8px; }
+    .col-header { font-size: 26px; }
+    header { padding: 12px 14px; }
+    .logo-text h1 { font-size: 15px; }
   }
 </style>
 </head>
 <body>
 
-<div id="notif" class="notif">✦ 75 — coluna O ✦</div>
+<div id="notif" class="notif"></div>
 
+<!-- HEADER -->
 <header>
   <div class="logo-area">
     <div class="logo-icon">
-      <img src='logo-roupeiro.png' alt='🌹' style="width:100%; height:100%; object-fit:contain; border-radius:50%;">
+      <img src="logo-roupeiro.png" alt="🌹" style="width:100%;height:100%;object-fit:contain;border-radius:50%;" onerror="this.style.display='none';this.parentElement.textContent='🌹'">
     </div>
     <div class="logo-text">
       <h1>Bingo Santa Rita</h1>
       <p>Roupeiro Santa Rita de Cássia · Maringá</p>
     </div>
   </div>
-  <div class="header-actions">
-    <button class="btn btn-danger" onclick="reiniciarJogo()">↺ Reiniciar</button>
-  </div>
+  <button class="btn btn-danger" onclick="reiniciarJogo()">↺ Reiniciar</button>
 </header>
 
+<!-- DESTAQUE PRINCIPAL — TOPO GIGANTE -->
+<div class="destaque-topo" id="destaque-topo">
+  <div class="destaque-vazio-topo">✦ Clique em um número para começar ✦</div>
+</div>
+
+<!-- FAIXA DE POSIÇÕES BATIDAS -->
+<div class="posicoes-batidas-bar">
+  <div class="posicoes-label">Posições batidas:</div>
+  <div class="posicoes-lista" id="posicoes-lista"></div>
+</div>
+
+<!-- CORPO -->
 <main>
-  <!-- COLUNA ESQUERDA: NÚMEROS -->
+  <!-- GRADE DE NÚMEROS -->
   <div class="left-col">
     <div class="colunas-header">
-      <div class="col-header col-B">B</div>
-      <div class="col-header col-I">I</div>
-      <div class="col-header col-N">N</div>
-      <div class="col-header col-G">G</div>
-      <div class="col-header col-O">O</div>
+      <div class="col-header">B</div>
+      <div class="col-header">I</div>
+      <div class="col-header">N</div>
+      <div class="col-header">G</div>
+      <div class="col-header">O</div>
     </div>
     <div class="numeros-grid" id="numeros-grid"></div>
   </div>
 
-  <!-- COLUNA DIREITA: PAINEL -->
+  <!-- PAINEL LATERAL -->
   <div class="right-col">
-
-    <!-- DESTAQUE DO ÚLTIMO NÚMERO -->
-    <div class="destaque-coluna" id="destaque-box">
-      <div class="destaque-vazio">Clique em um número para começar</div>
-    </div>
-
-    <!-- ÚLTIMOS SORTEADOS -->
-    <div class="ultimos-section">
-      <div class="ultimos-title">✦ Últimos sorteados</div>
+    <div class="panel">
+      <div class="panel-title">✦ Últimos cantados</div>
       <div class="ultimos-lista" id="ultimos-lista">
         <span style="color:var(--cinza);font-size:13px;">Nenhum ainda</span>
       </div>
     </div>
-
-    <!-- CONTADOR -->
-    <div class="contador-section">
+    <div class="contador-box">
       <div class="contador-label">Números cantados</div>
       <div class="contador-numero" id="contador">0</div>
       <div class="contador-sub">de 75 números</div>
     </div>
-
-    <!-- TIPO DE JOGO -->
-    <div class="tipo-jogo-section" style="margin-top:16px;">
-      <div class="section-title">Tipo de Jogada</div>
-      <div class="tipos-grid" id="tipos-grid"></div>
-    </div>
-
   </div>
 </main>
 
 <footer>
-  <div class="ornamento">✦ ✦ ✦</div>
-  <p>Feito com carinho pela Main Empresa Júnior para as senhoras do<br>
-  <span class="santa-rita">Roupeiro Santa Rita de Cássia</span></p>
+  <p>Feito com carinho para as senhoras do <span class="santa-rita">Roupeiro Santa Rita de Cássia</span></p>
 </footer>
 
 <script>
 // ─── DADOS ───────────────────────────────────────────────────────────────────
 
 const COLUNAS = {
-  B: { range: [1, 15],  cor: '#C2185B' },
-  I: { range: [16, 30], cor: '#AD1457' },
-  N: { range: [31, 45], cor: '#880E4F' },
-  G: { range: [46, 60], cor: '#AD1457' },
-  O: { range: [61, 75], cor: '#C2185B' },
+  B: [1, 15],
+  I: [16, 30],
+  N: [31, 45],
+  G: [46, 60],
+  O: [61, 75],
 };
 
 function colunaDo(n) {
-  if (n <= 15)  return 'B';
-  if (n <= 30)  return 'I';
-  if (n <= 45)  return 'N';
-  if (n <= 60)  return 'G';
+  if (n <= 15) return 'B';
+  if (n <= 30) return 'I';
+  if (n <= 45) return 'N';
+  if (n <= 60) return 'G';
   return 'O';
 }
 
-const TIPOS_JOGO = [
+// 6 posições de vitória possíveis
+const POSICOES = [
   {
-    id: 'linha',
-    nome: 'Linha',
-    svg: `<svg class="tipo-svg" viewBox="0 0 50 50"><rect x="3" y="3" width="44" height="44" rx="5" fill="#FCE4EC"/><rect x="6" y="21" width="38" height="8" rx="3" fill="#C2185B" class="destaque-fill"/><rect x="6" y="6" width="38" height="8" rx="3" fill="#E91E8C" opacity="0.3"/><rect x="6" y="36" width="38" height="8" rx="3" fill="#E91E8C" opacity="0.3"/></svg>`
+    id: 'horizontal',
+    nome: 'Horizontal',
+    svg: `<svg class="pos-mini-svg" viewBox="0 0 28 28" fill="none">
+      <rect x="1" y="1" width="26" height="26" rx="4" stroke="#C2185B" stroke-width="1.5" fill="#FCE4EC"/>
+      <rect x="3" y="11" width="22" height="6" rx="2" fill="#C2185B" class="pf"/>
+    </svg>`,
   },
   {
-    id: 'coluna',
-    nome: 'Coluna',
-    svg: `<svg class="tipo-svg" viewBox="0 0 50 50"><rect x="3" y="3" width="44" height="44" rx="5" fill="#FCE4EC"/><rect x="21" y="6" width="8" height="38" rx="3" fill="#C2185B" class="destaque-fill"/><rect x="6" y="6" width="8" height="38" rx="3" fill="#E91E8C" opacity="0.3"/><rect x="36" y="6" width="8" height="38" rx="3" fill="#E91E8C" opacity="0.3"/></svg>`
+    id: 'vertical',
+    nome: 'Vertical',
+    svg: `<svg class="pos-mini-svg" viewBox="0 0 28 28" fill="none">
+      <rect x="1" y="1" width="26" height="26" rx="4" stroke="#C2185B" stroke-width="1.5" fill="#FCE4EC"/>
+      <rect x="11" y="3" width="6" height="22" rx="2" fill="#C2185B" class="pf"/>
+    </svg>`,
   },
   {
-    id: 'diagonal',
-    nome: 'Diagonal',
-    svg: `<svg class="tipo-svg" viewBox="0 0 50 50"><rect x="3" y="3" width="44" height="44" rx="5" fill="#FCE4EC"/><line x1="8" y1="8" x2="42" y2="42" stroke="#C2185B" stroke-width="5" stroke-linecap="round" class="destaque-fill"/></svg>`
+    id: 'diagonal_b',
+    nome: 'Diagonal B ↘',
+    svg: `<svg class="pos-mini-svg" viewBox="0 0 28 28" fill="none">
+      <rect x="1" y="1" width="26" height="26" rx="4" stroke="#C2185B" stroke-width="1.5" fill="#FCE4EC"/>
+      <line x1="4" y1="4" x2="24" y2="24" stroke="#C2185B" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>`,
   },
   {
-    id: 'diagonal_inv',
-    nome: 'Diagonal /',
-    svg: `<svg class="tipo-svg" viewBox="0 0 50 50"><rect x="3" y="3" width="44" height="44" rx="5" fill="#FCE4EC"/><line x1="42" y1="8" x2="8" y2="42" stroke="#C2185B" stroke-width="5" stroke-linecap="round" class="destaque-fill"/></svg>`
-  },
-  {
-    id: 'x',
-    nome: 'X (Cruz)',
-    svg: `<svg class="tipo-svg" viewBox="0 0 50 50"><rect x="3" y="3" width="44" height="44" rx="5" fill="#FCE4EC"/><line x1="8" y1="8" x2="42" y2="42" stroke="#C2185B" stroke-width="4.5" stroke-linecap="round"/><line x1="42" y1="8" x2="8" y2="42" stroke="#C2185B" stroke-width="4.5" stroke-linecap="round"/></svg>`
-  },
-  {
-    id: 'quadro',
-    nome: 'Quadro',
-    svg: `<svg class="tipo-svg" viewBox="0 0 50 50"><rect x="3" y="3" width="44" height="44" rx="5" fill="#FCE4EC"/><rect x="6" y="6" width="38" height="38" rx="4" fill="none" stroke="#C2185B" stroke-width="5"/></svg>`
+    id: 'diagonal_o',
+    nome: 'Diagonal O ↙',
+    svg: `<svg class="pos-mini-svg" viewBox="0 0 28 28" fill="none">
+      <rect x="1" y="1" width="26" height="26" rx="4" stroke="#C2185B" stroke-width="1.5" fill="#FCE4EC"/>
+      <line x1="24" y1="4" x2="4" y2="24" stroke="#C2185B" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>`,
   },
   {
     id: 'quatro_cantos',
     nome: '4 Cantos',
-    svg: `<svg class="tipo-svg" viewBox="0 0 50 50"><rect x="3" y="3" width="44" height="44" rx="5" fill="#FCE4EC"/><rect x="6" y="6" width="10" height="10" rx="3" fill="#C2185B"/><rect x="34" y="6" width="10" height="10" rx="3" fill="#C2185B"/><rect x="6" y="34" width="10" height="10" rx="3" fill="#C2185B"/><rect x="34" y="34" width="10" height="10" rx="3" fill="#C2185B"/></svg>`
-  },
-  {
-    id: 'T',
-    nome: 'Letra T',
-    svg: `<svg class="tipo-svg" viewBox="0 0 50 50"><rect x="3" y="3" width="44" height="44" rx="5" fill="#FCE4EC"/><rect x="6" y="6" width="38" height="8" rx="3" fill="#C2185B"/><rect x="21" y="14" width="8" height="30" rx="3" fill="#C2185B"/></svg>`
-  },
-  {
-    id: 'L',
-    nome: 'Letra L',
-    svg: `<svg class="tipo-svg" viewBox="0 0 50 50"><rect x="3" y="3" width="44" height="44" rx="5" fill="#FCE4EC"/><rect x="6" y="6" width="8" height="38" rx="3" fill="#C2185B"/><rect x="6" y="36" width="38" height="8" rx="3" fill="#C2185B"/></svg>`
-  },
-  {
-    id: 'meia',
-    nome: 'Meia Cartela',
-    svg: `<svg class="tipo-svg" viewBox="0 0 50 50"><rect x="3" y="3" width="44" height="44" rx="5" fill="#FCE4EC"/><rect x="6" y="6" width="38" height="18" rx="3" fill="#C2185B"/><rect x="6" y="26" width="38" height="18" rx="3" fill="#E91E8C" opacity="0.25"/></svg>`
-  },
-  {
-    id: 'azarao',
-    nome: 'Azarão',
-    svg: `<svg class="tipo-svg" viewBox="0 0 50 50"><rect x="3" y="3" width="44" height="44" rx="5" fill="#FCE4EC"/><circle cx="25" cy="25" r="13" fill="none" stroke="#C2185B" stroke-width="5"/><circle cx="25" cy="25" r="4" fill="#C2185B"/></svg>`
+    svg: `<svg class="pos-mini-svg" viewBox="0 0 28 28" fill="none">
+      <rect x="1" y="1" width="26" height="26" rx="4" stroke="#C2185B" stroke-width="1.5" fill="#FCE4EC"/>
+      <rect x="3" y="3" width="7" height="7" rx="2" fill="#C2185B" class="pf"/>
+      <rect x="18" y="3" width="7" height="7" rx="2" fill="#C2185B" class="pf"/>
+      <rect x="3" y="18" width="7" height="7" rx="2" fill="#C2185B" class="pf"/>
+      <rect x="18" y="18" width="7" height="7" rx="2" fill="#C2185B" class="pf"/>
+    </svg>`,
   },
   {
     id: 'cheia',
     nome: 'Cartela Cheia',
-    svg: `<svg class="tipo-svg" viewBox="0 0 50 50"><rect x="3" y="3" width="44" height="44" rx="5" fill="#C2185B"/><text x="25" y="33" text-anchor="middle" font-size="22" fill="white">★</text></svg>`
+    svg: `<svg class="pos-mini-svg" viewBox="0 0 28 28" fill="none">
+      <rect x="1" y="1" width="26" height="26" rx="4" fill="#C2185B" class="pf"/>
+      <text x="14" y="20" text-anchor="middle" font-size="14" fill="white" font-family="serif">★</text>
+    </svg>`,
   },
 ];
 
@@ -614,37 +586,71 @@ const TIPOS_JOGO = [
 
 let sorteados = new Set();
 let ultimosSorteados = [];
-let tipoAtivo = null;
+let posicoesBatidas = new Set();
+let ultimoNum = null;
 
 function salvar() {
-  localStorage.setItem('bingo_sr_sorteados', JSON.stringify([...sorteados]));
-  localStorage.setItem('bingo_sr_ultimos', JSON.stringify(ultimosSorteados));
-  localStorage.setItem('bingo_sr_tipo', tipoAtivo || '');
+  localStorage.setItem('bingo_sr2_sorteados', JSON.stringify([...sorteados]));
+  localStorage.setItem('bingo_sr2_ultimos', JSON.stringify(ultimosSorteados));
+  localStorage.setItem('bingo_sr2_posicoes', JSON.stringify([...posicoesBatidas]));
 }
 
 function carregar() {
   try {
-    const s = localStorage.getItem('bingo_sr_sorteados');
+    const s = localStorage.getItem('bingo_sr2_sorteados');
     if (s) sorteados = new Set(JSON.parse(s));
-    const u = localStorage.getItem('bingo_sr_ultimos');
+    const u = localStorage.getItem('bingo_sr2_ultimos');
     if (u) ultimosSorteados = JSON.parse(u);
-    const t = localStorage.getItem('bingo_sr_tipo');
-    if (t) tipoAtivo = t || null;
+    const p = localStorage.getItem('bingo_sr2_posicoes');
+    if (p) posicoesBatidas = new Set(JSON.parse(p));
+    if (ultimosSorteados.length > 0) {
+      ultimoNum = ultimosSorteados[ultimosSorteados.length - 1];
+    }
   } catch(e) {}
 }
 
 // ─── RENDER ──────────────────────────────────────────────────────────────────
 
+function renderDestaque() {
+  const box = document.getElementById('destaque-topo');
+  if (!ultimoNum) {
+    box.innerHTML = `<div class="destaque-vazio-topo">✦ Clique em um número para começar ✦</div>`;
+    return;
+  }
+  const col = colunaDo(ultimoNum);
+  const faixa = `${COLUNAS[col][0]}–${COLUNAS[col][1]}`;
+  box.innerHTML = `
+    <div class="destaque-num-grande" id="num-grande">${ultimoNum}</div>
+    <div class="destaque-info-col">
+      <div class="destaque-label-col">Coluna da cartela</div>
+      <div class="destaque-letra-col">${col}</div>
+    </div>
+  `;
+}
+
+function renderPosicoes() {
+  const lista = document.getElementById('posicoes-lista');
+  lista.innerHTML = '';
+  POSICOES.forEach(p => {
+    const chip = document.createElement('div');
+    chip.className = 'posicao-chip' + (posicoesBatidas.has(p.id) ? ' batida' : '');
+    chip.innerHTML = `
+      ${p.svg}
+      <span class="pos-nome">${p.nome}</span>
+      <span class="pos-check">✓</span>
+    `;
+    chip.title = posicoesBatidas.has(p.id) ? 'Clique para desmarcar' : 'Clique quando alguém bater';
+    chip.onclick = () => togglePosicao(p.id);
+    lista.appendChild(chip);
+  });
+}
+
 function renderNumeros() {
   const grid = document.getElementById('numeros-grid');
   grid.innerHTML = '';
-
-  // Organizar por coluna (B=1-15, I=16-30, N=31-45, G=46-60, O=61-75)
-  // Cada coluna tem 15 números, exibidos em 15 linhas x 5 colunas (por coluna)
-  // O grid é 5 colunas (B,I,N,G,O) x 15 linhas
   for (let linha = 0; linha < 15; linha++) {
-    ['B','I','N','G','O'].forEach((col, ci) => {
-      const n = COLUNAS[col].range[0] + linha;
+    ['B','I','N','G','O'].forEach(col => {
+      const n = COLUNAS[col][0] + linha;
       const btn = document.createElement('button');
       btn.className = 'num-btn' + (sorteados.has(n) ? ' sorteado' : '');
       btn.textContent = n;
@@ -655,45 +661,13 @@ function renderNumeros() {
   }
 }
 
-function renderTipos() {
-  const grid = document.getElementById('tipos-grid');
-  grid.innerHTML = '';
-  TIPOS_JOGO.forEach(t => {
-    const card = document.createElement('div');
-    card.className = 'tipo-card' + (tipoAtivo === t.id ? ' ativo' : '');
-    card.innerHTML = t.svg + `<div class="tipo-nome">${t.nome}</div>`;
-    card.onclick = () => {
-      tipoAtivo = tipoAtivo === t.id ? null : t.id;
-      salvar();
-      renderTipos();
-    };
-    grid.appendChild(card);
-  });
-}
-
-function renderDestaque() {
-  const box = document.getElementById('destaque-box');
-  if (ultimosSorteados.length === 0) {
-    box.innerHTML = `<div class="destaque-vazio">Clique em um número para começar</div>`;
-    return;
-  }
-  const ultimo = ultimosSorteados[ultimosSorteados.length - 1];
-  const col = colunaDo(ultimo);
-  box.innerHTML = `
-    <div class="destaque-label">Último número cantado</div>
-    <div class="destaque-numero">${ultimo}</div>
-    <div class="destaque-coluna-letra">Coluna &nbsp;${col}</div>
-  `;
-}
-
 function renderUltimos() {
   const lista = document.getElementById('ultimos-lista');
   if (ultimosSorteados.length === 0) {
     lista.innerHTML = `<span style="color:var(--cinza);font-size:13px;">Nenhum ainda</span>`;
     return;
   }
-  // Mostrar os últimos 10, mais recente primeiro
-  lista.innerHTML = [...ultimosSorteados].reverse().slice(0, 12).map(n => {
+  lista.innerHTML = [...ultimosSorteados].reverse().slice(0, 18).map(n => {
     const col = colunaDo(n);
     return `<div class="ultimo-chip"><span class="chip-letra">${col}</span>${n}</div>`;
   }).join('');
@@ -710,9 +684,11 @@ function toggleNumero(n) {
     sorteados.delete(n);
     const idx = ultimosSorteados.lastIndexOf(n);
     if (idx !== -1) ultimosSorteados.splice(idx, 1);
+    ultimoNum = ultimosSorteados.length > 0 ? ultimosSorteados[ultimosSorteados.length - 1] : null;
   } else {
     sorteados.add(n);
     ultimosSorteados.push(n);
+    ultimoNum = n;
     mostrarNotif(n);
   }
   salvar();
@@ -722,33 +698,54 @@ function toggleNumero(n) {
   renderContador();
 }
 
+function togglePosicao(id) {
+  if (posicoesBatidas.has(id)) {
+    posicoesBatidas.delete(id);
+  } else {
+    posicoesBatidas.add(id);
+    const pos = POSICOES.find(p => p.id === id);
+    if (pos) mostrarNotifPosicao(pos.nome);
+  }
+  salvar();
+  renderPosicoes();
+}
+
 function mostrarNotif(n) {
   const col = colunaDo(n);
   const notif = document.getElementById('notif');
   notif.textContent = `✦  ${n}  —  Coluna  ${col}  ✦`;
   clearTimeout(notif._timer);
   notif.classList.add('show');
-  notif._timer = setTimeout(() => {
-    notif.classList.remove('show');
-  }, 2200);
+  notif._timer = setTimeout(() => notif.classList.remove('show'), 2200);
 }
+
+function mostrarNotifPosicao(nome) {
+  const notif = document.getElementById('notif');
+  notif.textContent = `✦  ${nome} batida!  ✦`;
+  clearTimeout(notif._timer);
+  notif.classList.add('show');
+  notif._timer = setTimeout(() => notif.classList.remove('show'), 2500);
+}
+
 function reiniciarJogo() {
-  if (!confirm('Reiniciar o jogo? Todos os números voltarão ao estado inicial.')) return;
+  if (!confirm('Reiniciar o jogo? Todos os números e posições voltarão ao estado inicial.')) return;
   sorteados.clear();
   ultimosSorteados = [];
+  posicoesBatidas.clear();
+  ultimoNum = null;
   salvar();
   renderNumeros();
   renderDestaque();
+  renderPosicoes();
   renderUltimos();
   renderContador();
 }
 
 // ─── INIT ─────────────────────────────────────────────────────────────────────
-
 carregar();
 renderNumeros();
-renderTipos();
 renderDestaque();
+renderPosicoes();
 renderUltimos();
 renderContador();
 </script>
