@@ -27,7 +27,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    zoom: 1.7;
+    zoom: 1.45;
     font-family: 'Lato', sans-serif;
     background: #FDF0F5;
     min-height: 100vh;
@@ -156,6 +156,13 @@
     line-height: 1;
     padding: 8px 28px;
     letter-spacing: 6px;
+  }
+
+  .destaque-faixa {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    font-weight: 700;
+    letter-spacing: 1px;
   }
 
   /* ─── FAIXA DE POSIÇÕES BATIDAS ─── */
@@ -443,6 +450,97 @@
     header { padding: 12px 14px; }
     .logo-text h1 { font-size: 15px; }
   }
+
+  /* ─── FAIXA DE INSERÇÃO ─── */
+  .input-bar {
+    background: var(--branco);
+    border-bottom: 2px solid var(--rosa-claro);
+    padding: 14px 24px;
+    box-shadow: 0 2px 8px rgba(194,24,91,0.06);
+  }
+
+  .input-bar-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .input-bar-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--texto);
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+  }
+
+  .input-bar-field-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 140px;
+    max-width: 240px;
+  }
+
+  .input-numero {
+    width: 100%;
+    padding: 10px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--texto);
+    border: 2.5px solid var(--rosa-claro);
+    border-radius: 50px;
+    outline: none;
+    text-align: center;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: var(--branco);
+    -moz-appearance: textfield;
+  }
+  .input-numero::-webkit-outer-spin-button,
+  .input-numero::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .input-numero:focus {
+    border-color: var(--rosa);
+    box-shadow: 0 0 0 3px rgba(194,24,91,0.12);
+  }
+  .input-numero.erro { border-color: #e53935; box-shadow: 0 0 0 3px rgba(229,57,53,0.12); }
+  .input-numero.ok   { border-color: var(--verde); box-shadow: 0 0 0 3px rgba(46,125,50,0.12); }
+
+  .input-feedback {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .input-feedback.show { opacity: 1; }
+  .input-feedback.feedback-erro  { color: #e53935; }
+  .input-feedback.feedback-ok    { color: var(--verde); }
+  .input-feedback.feedback-info  { color: var(--cinza); }
+
+  .btn-confirmar {
+    padding: 10px 28px;
+    border-radius: 50px;
+    border: 2px solid var(--rosa);
+    background: var(--rosa);
+    color: var(--branco);
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+  }
+  .btn-confirmar:hover { background: var(--rosa-medio); border-color: var(--rosa-medio); }
+  .btn-confirmar:disabled { opacity: 0.45; cursor: not-allowed; }
+
 </style>
 </head>
 <body>
@@ -472,6 +570,26 @@
 <div class="posicoes-batidas-bar">
   <div class="posicoes-label">Posições batidas:</div>
   <div class="posicoes-lista" id="posicoes-lista"></div>
+</div>
+
+<!-- FAIXA DE INSERÇÃO DE NÚMERO -->
+<div class="input-bar" id="input-bar">
+  <form class="input-bar-form" onsubmit="submeterNumero(event)">
+    <label class="input-bar-label" for="input-numero">🎱 Digitar pedra sorteada:</label>
+    <div class="input-bar-field-wrap">
+      <input
+        type="number"
+        id="input-numero"
+        class="input-numero"
+        min="1" max="75"
+        placeholder="1 – 75"
+        autocomplete="off"
+        inputmode="numeric"
+      />
+      <div class="input-feedback" id="input-feedback"></div>
+    </div>
+    <button type="submit" class="btn-confirmar" id="btn-confirmar">Confirmar ↵</button>
+  </form>
 </div>
 
 <!-- CORPO -->
@@ -624,6 +742,7 @@ function renderDestaque() {
     <div class="destaque-info-col">
       <div class="destaque-label-col">Coluna da cartela</div>
       <div class="destaque-letra-col">${col}</div>
+      <div class="destaque-faixa">Números ${faixa}</div>
     </div>
   `;
 }
@@ -739,6 +858,56 @@ function reiniciarJogo() {
   renderPosicoes();
   renderUltimos();
   renderContador();
+}
+
+
+function submeterNumero(e) {
+  e.preventDefault();
+  const input = document.getElementById('input-numero');
+  const feedback = document.getElementById('input-feedback');
+  const n = parseInt(input.value, 10);
+
+  const showFeedback = (msg, tipo) => {
+    feedback.textContent = msg;
+    feedback.className = 'input-feedback show feedback-' + tipo;
+    input.className = 'input-numero ' + (tipo === 'erro' ? 'erro' : tipo === 'ok' ? 'ok' : '');
+    clearTimeout(feedback._t);
+    feedback._t = setTimeout(() => {
+      feedback.classList.remove('show');
+      input.className = 'input-numero';
+    }, 2000);
+  };
+
+  if (!input.value || isNaN(n)) {
+    showFeedback('Digite um número entre 1 e 75', 'erro');
+    input.focus();
+    return;
+  }
+  if (n < 1 || n > 75) {
+    showFeedback('Número inválido — use de 1 a 75', 'erro');
+    input.focus();
+    return;
+  }
+  if (sorteados.has(n)) {
+    showFeedback(`${n} já foi sorteado antes`, 'info');
+    input.select();
+    return;
+  }
+
+  const col = colunaDo(n);
+  sorteados.add(n);
+  ultimosSorteados.push(n);
+  ultimoNum = n;
+  mostrarNotif(n);
+  salvar();
+  renderNumeros();
+  renderDestaque();
+  renderUltimos();
+  renderContador();
+
+  showFeedback(`✓ ${col}${n} adicionado!`, 'ok');
+  input.value = '';
+  input.focus();
 }
 
 // ─── INIT ─────────────────────────────────────────────────────────────────────
